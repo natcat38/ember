@@ -1,7 +1,7 @@
 # Roadmap — Ember
 
 **Current stage: Build**
-**Next up:** iPhone checks (`docs/Verify_List.md`), then Verify, two weeks of use, then phase 4 (decisions D1–D4 open in `docs/Phase4_Plan.md`).
+**Next up:** iPhone checks and the open calls in `docs/Verify_List.md` (draft copy, the step-row question), then Verify, two weeks of use, then phase 4 (decisions D1–D4 open in `docs/Phase4_Plan.md`).
 
 Build: phases 1–3 shipped; slice 7 part 2 waits for the iPhone install test. Green pushes to `main` deploy, migrations first.
 
@@ -18,10 +18,8 @@ Agents: read this file at session start, state the current stage and next unchec
 
 ## 3 · Build — the only stage where feature code happens
 
-- [x] Day-1 hygiene: `.gitignore`, README, CI, `/protect-repo`, config in `wrangler.jsonc`. No Docker: D1 runs locally under wrangler.
+- [ ] Day-1 hygiene: `.gitignore`, README, CI, `/protect-repo` and `wrangler.jsonc` config are done; no Docker (D1 runs locally under wrangler). Open, owner's call: add an OKF knowledge bundle and validator (local + CI)? It is not in the approved Tech_Scope slice 0.
 - [ ] Vertical slices from the Tech Scope, in order. Every slice: implement → test → commit with a message that names the slice. No slice starts while the previous one is red.
-
-Open question for Natalie: add an OKF knowledge bundle and validator (local + CI)? It is not in the approved Tech_Scope slice 0.
 
 Exit: all slices to the cut line done, CI green. Skills: tdd, ponytail.
 
