@@ -209,7 +209,7 @@ export function App() {
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
-  }, []);
+  }, [sync]);
 
   // Status messages go through one polite live region and never move focus (Design_Direction.md §6).
   function announce(text: string) {
