@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-`npm run typecheck` and `npm test` are what CI runs. Every push to `main` that passes CI deploys itself: GitHub Actions applies pending D1 migrations, then ships the `ember-tasks` Worker (Cloudflare). `npm run deploy` still works by hand.
+CI runs `npm run lint`, `npm run typecheck`, `npm test` and `npm run e2e` (Playwright; run `npx playwright install chromium webkit` once first). Every push to `main` that passes CI deploys itself: GitHub Actions applies pending D1 migrations, then ships the `ember-tasks` Worker (Cloudflare). `npm run deploy` still works by hand.
 
 ## License
 
