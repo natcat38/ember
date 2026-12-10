@@ -32,7 +32,7 @@
     "oxlint": "1.97.0",
     "typescript": "7.0.2",
     "vite": "8.3.5",
-    "vitest": "4.1.12",
+    "vitest": "5.1.2",
     "wrangler": "4.163.0"
   },
   "overrides": {
