@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    // React Compiler rules. The app does not use the compiler, and App.tsx, Capture.tsx, Unlock.tsx and Shutdown.tsx
+    // read refs, the clock and set state in effects on purpose.
+    "react/refs": "off",
+    "react/purity": "off",
+    "react/set-state-in-effect": "off"
+  },
+  "overrides": [
+    // Playwright hands each fixture a callback named `use`; it is not a React hook.
+    { "files": ["e2e/**"], "rules": { "react/rules-of-hooks": "off" } }
+  ]
+}

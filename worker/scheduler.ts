@@ -56,7 +56,7 @@ const STATEMENT_BUDGET = 48; // 50 less two spare
 const STALE_SCAN_COST = 1;
 const SEND_COST = 2 + MAX_SENDS + 2 + 3;
 const PLAN_COST = 4;
-export const MAX_PLANNED = 3; // the statements allow floor((STATEMENT_BUDGET - STALE_SCAN_COST - SEND_COST) / PLAN_COST) = 5; see the CPU note above
+export const MAX_PLANNED = Math.min(3, Math.floor((STATEMENT_BUDGET - STALE_SCAN_COST - SEND_COST) / PLAN_COST)); // 3 is the CPU cap (note above); the statements alone allow 5
 
 const CLAIM_TTL_MS = 5 * 60_000; // §11: a claim this old with no sent_at is a crashed tick, and the row is retried
 const CLAIM_WINDOW_MS = 30 * 60_000; // a row older than this past its due time is dropped, not sent
