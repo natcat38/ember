@@ -44,7 +44,7 @@ Written 2026-10-02 during Build. Every known gap, deferred check and draft-copy 
 
 - [x] ~~UI walk of every screen at 375 and 1440~~ (2026-10-02): 21 findings, 20 fixed (#56); #10 above is a product call.
 - [ ] **iPhone, after the UI fixes (#56):** safe-area insets in the installed app (portrait and landscape notch); the status bar colour (`default` gives a light bar, not exactly oat); the capture sheet staying above the keyboard; the lost-tap fix on *Add a smaller step* with a finger; Focus on a short phone (iPhone SE, 667 px) still scrolls.
-- [ ] **iPhone, new app icon** (#64): iOS keeps the icon from install time, so remove Ember from the Home Screen and add it again.
+- [ ] **iPhone, new app icon** (#64): iOS keeps the icon from install time, so remove Ember from the Home Screen and add it again. First add a passkey (Settings, Data, *Use Ember on another device*) and sign in with it afterwards: the installed app has its own storage (ADR-0003), which removing it may delete.
 
 - [ ] Touch drag-to-reorder on a real phone: now a grip handle with no hold (#71, after #69); Chromium e2e drives the touch path through DevTools, but iPhone Safari is still to feel. Mouse dragging in desktop Safari is unverified (Playwright's WebKit drops the row one place short). (#9)
 - [ ] A screen-reader and keyboard pass over every screen. (Design_Direction §11)
