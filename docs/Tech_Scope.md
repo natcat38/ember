@@ -14,13 +14,13 @@ Status: **approved by Natalie, 2026-10-02**. Inputs: `Product_Scope.md` (what), 
 | Messages | Telegram Bot API (webhook + `sendMessage`) | Bot API, no library | Phase 2 channel (decision 2). Two `fetch` calls do not need an SDK. |
 | Sign-in | Passkeys | `@simplewebauthn/server` 14.0.3, `@simplewebauthn/browser` 14.0.0 | ADR-0005. |
 | AI breakdown (phase 4) | Workers AI, `@cf/meta/llama-3.1-8b-instruct-awq` | — | ADR-0007. Same vendor, no API key. |
-| Tests | Vitest, `@cloudflare/vitest-pool-workers`, Playwright | 4.1.11, 0.22.0, 1.63.0 | §9. |
+| Tests | Vitest, `@cloudflare/vitest-plugin`, Playwright | 5.1.2, 1.11.3, 1.63.0 | §9. |
 
 Versions get pinned in `package.json` in slice 0. If TypeScript 7 (the new native compiler) breaks a tool in the chain, pin the last 5.x and note it here.
 
 Slice 0 (2026-10-02): TypeScript 7.0.2 typechecks the React skeleton without trouble. `@cloudflare/vite-plugin` is deferred to slice 8, because phase 1 deploys static assets only and needs no Worker code. When it lands, 1.62.4 requires wrangler `^4.146.0`, which resolves from npm as of 2026-10-02, so slice 8 bumps wrangler with it. Playwright arrives with the first e2e test (slice 1).
 
-Slice 8 (2026-10-02): wrangler is now 4.146.0 and `@cloudflare/vite-plugin` 1.62.4 is in. TypeScript 7.0.2 typechecks the Worker without trouble, so it stays. Two pins moved, both because `@cloudflare/vitest-pool-workers` 0.22.0 peers on `vitest ^4.1.0`, and npm refuses 5.0.3 beside it: **Vitest is pinned to 4.1.11** (the last 4.x), and the Worker tests run on compatibility date 2026-08-22 (set in `vitest.config.ts`), the newest the pool's bundled workerd accepts; `wrangler.jsonc` keeps 2026-10-01 for the deployed Worker. Revisit both when the pool releases a Vitest 5 build.
+Slice 8 (2026-10-02): wrangler is now 4.146.0 and `@cloudflare/vite-plugin` 1.62.4 is in. TypeScript 7.0.2 typechecks the Worker without trouble, so it stays. Two pins moved, both because `@cloudflare/vitest-pool-workers` 0.22.0 peers on `vitest ^4.1.0`, and npm refuses 5.0.3 beside it: **Vitest is pinned to 4.1.11** (the last 4.x), and the Worker tests run on compatibility date 2026-08-22 (set in `vitest.config.ts`), the newest the pool's bundled workerd accepts; `wrangler.jsonc` keeps 2026-10-01 for the deployed Worker. Revisit both when the pool releases a Vitest 5 build. (2026-12-13: the pool was renamed `@cloudflare/vitest-plugin`; 1.11.3 peers on Vitest 5, so Vitest is now 5.1.2. The compatibility date is unchanged.)
 
 ## 2. Architecture
 
@@ -244,7 +244,7 @@ Home Screen apps on iPhone get their own storage and cookies, separate from Safa
 | Layer | Tool | What it proves |
 |---|---|---|
 | `core/` | Vitest, plain unit tests, clock injected | Bands, ranking, Today build, message plan. The §4.6 example is the golden test. |
-| Worker + D1 | `@cloudflare/vitest-pool-workers` (real D1 in a local simulator), Telegram `fetch` mocked | Same op twice applies once. Concurrent duplicates. Illegal transition rejected. Two overlapping ticks send once. Replan never exceeds the cap. |
+| Worker + D1 | `@cloudflare/vitest-plugin` (real D1 in a local simulator), Telegram `fetch` mocked | Same op twice applies once. Concurrent duplicates. Illegal transition rejected. Two overlapping ticks send once. Replan never exceeds the cap. |
 | UI | Playwright at 375 × 812, in Chromium and in WebKit as an iPhone (2026-10-06) | The phase-1 loop end to end (capture → triage → step → Today → focus → reward → shutdown); offline queueing in phase 2. WebKit skips what it can't run locally (each skip names why in the spec): server-backed specs, since it never sends the Secure identity cookie to `http://localhost`; passkeys; desktop layouts. |
 | Device | Natalie's iPhone, by hand | The install handoff (slice 7). Telegram link opens signed in (slice 14). |
 
