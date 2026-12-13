@@ -123,7 +123,7 @@ async function consumeChallenge(db: D1Database, challenge: string, kind: Kind, s
 function refusalFor(e: unknown): Refusal {
   const message = e instanceof Error ? e.message : "";
   console.warn("passkey verification refused:", message);
-  if (/^Unexpected (registration|authentication) response origin/.test(message)) return new Refusal("origin_mismatch");
+  if (/^Unexpected (registration |authentication )?response origin/.test(message)) return new Refusal("origin_mismatch");
   if (/^Unexpected RP ID hash/.test(message)) return new Refusal("rpid_mismatch");
   if (/^Response counter value/.test(message)) return new Refusal("counter_regression");
   return new Refusal("verification_failed");
