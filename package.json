@@ -23,7 +23,7 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.72.1",
+    "@cloudflare/vite-plugin": "2.2.3",
     "@cloudflare/vitest-plugin": "1.11.3",
     "@playwright/test": "1.65.2",
     "@types/react": "19.3.3",
